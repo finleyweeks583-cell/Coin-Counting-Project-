@@ -2,6 +2,7 @@ import time
 valid_coin = False 
 valid_weight = False
 valid_user_input = False 
+valid_name_input = False 
 
 
 values = {
@@ -83,8 +84,16 @@ while (not valid_user_input):
         valid_user_input = True
         time.sleep(0.25)
         print()
-        name_input = input("Please enter your name: ")
-        print()
+        while (not valid_name_input):
+            name_input = input("Please enter your name: ")
+            print()
+            if not name_input.isalpha():
+                valid_name_input = False
+                print("Please only enter alphabetical characters")
+                print()
+            else:
+                valid_name_input = True
+
         while (not valid_coin):
             coin_input = input("Please enter your coin type: £")
             print()
