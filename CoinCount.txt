@@ -1,3 +1,4 @@
 TestOne - 2 - 108
 TestTwo - 2 - 122
 TestThree - 2 - 132
+WeightTestSix - 2 - 100

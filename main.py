@@ -112,6 +112,8 @@ while (not valid_user_input):
         while (not valid_weight) :
             weight_input_int = int(input(f"Please enter weight of the bag (make sure the weight is a multiple of {single_weight}) : "))  # makes it so users can only input numbers(int) for weight 
             weight_input = str(weight_input_int)  # converts the weight from a int to a str so it can be written into the txt file
+            while not (weight_input_int % single_weight):
+                print("Error weight input is not a multiple of 12")
             print()
 
             correct_weight = values[f"£{coin_input} Coin bag"]["total weight (g)"]
