@@ -113,6 +113,8 @@ while (not valid_user_input):
 
             correct_weight = values[f"£{coin_input} Coin bag"]["total weight (g)"]
 
+            single_weight = values[f"£{coin_input} Coin bag"]["weight of one coin (g)"]
+
             if weight_input_int == values[f"£{coin_input} Coin bag"]["total weight (g)"]:
                 print("Correct weight!")
                 print()
@@ -126,13 +128,17 @@ while (not valid_user_input):
 
                 missing_weight = correct_weight - weight_input_int 
 
+                missing_coins = round(missing_weight / single_weight)
+
                 if missing_weight > 0:
                     print(f"You are missing {missing_weight} grams!")
                     print()
+                    print(f"You are missing £{missing_coins}")
                 
                 elif missing_weight < 0:
                     print(f"You are over by {abs(missing_weight)} grams!")
                     print()
+                    print(f"You are over by £{abs(missing_coins)}")
 
         with open("CoinCount.txt", "a") as STORAGE_TXT:
             STORAGE_TXT.write(name_input + " - " + coin_input + " - " + weight_input + "\n")
