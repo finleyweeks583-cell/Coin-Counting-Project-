@@ -2,7 +2,9 @@ import time
 valid_coin = False 
 valid_weight = False
 valid_user_input = False 
-valid_name_input = False 
+valid_name_input = False
+
+
 
 
 values = {
@@ -99,6 +101,7 @@ while (not valid_user_input):
             print()
             if f"£{coin_input} Coin bag" in values:
                 print("Valid coin type!")
+                single_weight = values[f"£{coin_input} Coin bag"]["weight of one coin (g)"]
                 valid_coin = True
             else:
                 print("Invalid coin type!")
@@ -107,7 +110,7 @@ while (not valid_user_input):
 
         print()
         while (not valid_weight) :
-            weight_input_int = int(input("Please enter weight of the bag: "))  # makes it so users can only input numbers(int) for weight 
+            weight_input_int = int(input(f"Please enter weight of the bag (make sure the weight is a multiple of {single_weight}) : "))  # makes it so users can only input numbers(int) for weight 
             weight_input = str(weight_input_int)  # converts the weight from a int to a str so it can be written into the txt file
             print()
 
@@ -133,14 +136,14 @@ while (not valid_user_input):
                                                                       # Currently does not work, gives user how many £ they are missing not the ammount of coins
 
                 if missing_weight > 0:
-                    print(f"You are missing {missing_weight} grams!")
+                    print(f"You are missing {missing_weight} grams!. Bag should be equal to {correct_weight}")
                     print()
-                    print(f"You are missing £{missing_coins}")
+                    print(f"You are missing {missing_coins} coin")
                 
                 elif missing_weight < 0:
-                    print(f"You are over by {abs(missing_weight)} grams!")
+                    print(f"You are over by {abs(missing_weight)} grams! Bag should be equal to {correct_weight}")
                     print()
-                    print(f"You are over by £{abs(missing_coins)}")
+                    print(f"You are over by {abs(missing_coins)}")
 
         with open("CoinCount.txt", "a") as STORAGE_TXT:
             STORAGE_TXT.write(name_input + " - " + coin_input + " - " + weight_input + "\n")
