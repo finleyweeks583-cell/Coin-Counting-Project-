@@ -1,6 +1,7 @@
 import time
 valid_coin = False 
 valid_weight = False
+valid_user_input = False 
 
 
 values = {
@@ -47,7 +48,6 @@ values = {
 }
 
 
-
 with open("CoinCount.txt", "r") as STORAGE_TXT:
     PRINT_STORED = STORAGE_TXT.read()
 
@@ -66,7 +66,6 @@ names.sort()
 number = 1
 
 
-
 time.sleep(0.25)
 print()
 print("1 - Add a new data")
@@ -75,80 +74,89 @@ print("3 - Remove data")
 print()
 time.sleep(0.50)
 
-user_input = input("Please select your chosen option: ")
-print()
+while (not valid_user_input):
 
-if user_input == "1":
-    time.sleep(0.25)
+    user_input = input("Please select your chosen option: ")
     print()
-    name_input = input("Please enter your name: ")
-    print()
-    while (not valid_coin):
-        coin_input = input("Please enter your coin type: £")
+
+    if user_input == "1":
+        valid_user_input = True
+        time.sleep(0.25)
         print()
-        if f"£{coin_input} Coin bag" in values:
-            print("Valid coin type!")
-            valid_coin = True
-        else:
-            print("Invalid coin type!")
-            print()
-            valid_coin = False 
-
-    print()
-    while (not valid_weight) :
-        weight_input_int = int(input("Please enter weight of the bag: "))  # makes it so users can only input numbers(int) for weight 
-        weight_input = str(weight_input_int)  # converts the weight from a int to a str so it can be written into the txt file
+        name_input = input("Please enter your name: ")
         print()
-
-        correct_weight = values[f"£{coin_input} Coin bag"]["total weight (g)"]
-
-        if weight_input_int == values[f"£{coin_input} Coin bag"]["total weight (g)"]:
-            print("Correct weight!")
+        while (not valid_coin):
+            coin_input = input("Please enter your coin type: £")
             print()
-            valid_weight = True 
-
-        else:
-            print("Incorrect weight!")
-            print()
-            valid_weight = True
-            time.sleep(0.75)
-
-            missing_weight = correct_weight - weight_input_int 
-
-            if missing_weight > 0:
-                print(f"You are missing {missing_weight} grams!")
+            if f"£{coin_input} Coin bag" in values:
+                print("Valid coin type!")
+                valid_coin = True
+            else:
+                print("Invalid coin type!")
                 print()
+                valid_coin = False 
+
+        print()
+        while (not valid_weight) :
+            weight_input_int = int(input("Please enter weight of the bag: "))  # makes it so users can only input numbers(int) for weight 
+            weight_input = str(weight_input_int)  # converts the weight from a int to a str so it can be written into the txt file
+            print()
+
+            correct_weight = values[f"£{coin_input} Coin bag"]["total weight (g)"]
+
+            if weight_input_int == values[f"£{coin_input} Coin bag"]["total weight (g)"]:
+                print("Correct weight!")
+                print()
+                valid_weight = True 
+
+            else:
+                print("Incorrect weight!")
+                print()
+                valid_weight = True
+                time.sleep(0.75)
+
+                missing_weight = correct_weight - weight_input_int 
+
+                if missing_weight > 0:
+                    print(f"You are missing {missing_weight} grams!")
+                    print()
                 
-            elif missing_weight < 0:
-                print(f"You are over by {abs(missing_weight)} grams!")
-                print()
+                elif missing_weight < 0:
+                    print(f"You are over by {abs(missing_weight)} grams!")
+                    print()
 
-    with open("CoinCount.txt", "a") as STORAGE_TXT:
-        STORAGE_TXT.write(name_input + " - " + coin_input + " - " + weight_input + "\n")
+        with open("CoinCount.txt", "a") as STORAGE_TXT:
+            STORAGE_TXT.write(name_input + " - " + coin_input + " - " + weight_input + "\n")
 
-elif user_input == "2":
-    print(f"| {'No.':<4} | {'Name':<18} | {'Coin Type':<12} | {'Weight of Bag (g)':<20} |")
-    print("-" * 69)
+    elif user_input == "2":
+        valid_user_input = True 
+        print(f"| {'No.':<4} | {'Name':<18} | {'Coin Type':<12} | {'Weight of Bag (g)':<20} |")
+        print("-" * 69)
 
-    for name, coin_type, weight_of_bag in names:
-        print(f"| {number:<4} | {name:<18} | {'£' + str(coin_type):<12} | {str(weight_of_bag) + ' grams':<20} |")
-        number += 1
-
-elif user_input == "3":
-    print(f"| {'No.':<4} | {'Name':<18} | {'Coin Type':<12} | {'Weight of Bag (g)':<20} |")
-    print("-" * 69)
-    
-    for name, coin_type, weight_of_bag in names:
-        print(f"| {number:<4} | {name:<18} | {'£' + str(coin_type):<12} | {str(weight_of_bag) + ' grams':<20} |")
-        number += 1
-
-    print()
-    num_selection = int(input("Enter the number of the data to remove: "))
-    remove_data = names[num_selection -1]
-    names.remove(remove_data)
-
-    with open("CoinCount.txt", "w") as STORAGE_TXT:
         for name, coin_type, weight_of_bag in names:
-            STORAGE_TXT.write(f"{name} - {coin_type} - {weight_of_bag}\n")
-            print("Data successfully removed!")
-            print()
+            print(f"| {number:<4} | {name:<18} | {'£' + str(coin_type):<12} | {str(weight_of_bag) + ' grams':<20} |")
+            number += 1
+
+    elif user_input == "3":
+        valid_user_input = True 
+        print(f"| {'No.':<4} | {'Name':<18} | {'Coin Type':<12} | {'Weight of Bag (g)':<20} |")
+        print("-" * 69)
+    
+        for name, coin_type, weight_of_bag in names:
+            print(f"| {number:<4} | {name:<18} | {'£' + str(coin_type):<12} | {str(weight_of_bag) + ' grams':<20} |")
+            number += 1
+
+        print()
+        num_selection = int(input("Enter the number of the data to remove: "))
+        remove_data = names[num_selection -1]
+        names.remove(remove_data)
+
+        with open("CoinCount.txt", "w") as STORAGE_TXT:
+            for name, coin_type, weight_of_bag in names:
+                STORAGE_TXT.write(f"{name} - {coin_type} - {weight_of_bag}\n")
+                print("Data successfully removed!")
+                print()
+    else:
+        valid_user_input = False
+        print("That is not a valid option! Please try again.")
+        print()
