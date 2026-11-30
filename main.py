@@ -128,7 +128,9 @@ while (not valid_user_input):
 
                 missing_weight = correct_weight - weight_input_int 
 
-                missing_coins = round(missing_weight / single_weight)
+                missing_coins = round(missing_weight / single_weight) # should work out how many coins a user needs to input
+                                                                      # e.g a user puts 108 grams for the £2 bag they are missing one £2 coin
+                                                                      # Currently does not work, gives user how many £ they are missing not the ammount of coins
 
                 if missing_weight > 0:
                     print(f"You are missing {missing_weight} grams!")
