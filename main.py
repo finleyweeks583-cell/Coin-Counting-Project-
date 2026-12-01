@@ -98,34 +98,44 @@ if user_input == "1":
 
     print()
     while (not valid_weight) :
-        weight_input_int = int(input("Please enter weight of the bag: "))  # makes it so users can only input numbers(int) for weight 
-        weight_input = str(weight_input_int)  # converts the weight from a int to a str so it can be written into the txt file
-        print()
-
-        correct_weight = values[f"£{coin_input} Coin bag"]["total weight (g)"]
-
-        if weight_input_int == values[f"£{coin_input} Coin bag"]["total weight (g)"]:
-            print("Correct weight!")
+            weight_input_int = int(input(f"Please enter weight of the bag (make sure the weight is a multiple of {single_weight}) : "))  # makes it so users can only input numbers(int) for weight 
+            weight_input = str(weight_input_int)  # converts the weight from a int to a str so it can be written into the txt file
+            while not (weight_input_int % single_weight):
+                print("Error weight input is not a multiple of 12")
             print()
-            valid_weight = True 
-            weight_validation = "CORRECT"
 
-        else:
-            print("Incorrect weight!")
-            print()
-            valid_weight = True
-            time.sleep(0.75)
-            weight_validation = "INCORRECT"
+            correct_weight = values[f"£{coin_input} Coin bag"]["total weight (g)"]
 
-            missing_weight = correct_weight - weight_input_int 
+            single_weight = values[f"£{coin_input} Coin bag"]["weight of one coin (g)"]
 
-            if missing_weight > 0:
-                print(f"You are missing {missing_weight} grams!")
+            if weight_input_int == values[f"£{coin_input} Coin bag"]["total weight (g)"]:
+                print("Correct weight!")
                 print()
+                valid_weight = True 
+                weight_validation = "CORRECT"
+
+            else:
+                weight_validation = "INCORRECT"
+                print("Incorrect weight!")
+                print()
+                valid_weight = True
+                time.sleep(0.75)
+
+                missing_weight = correct_weight - weight_input_int 
+
+                missing_coins = round(missing_weight / single_weight) # should work out how many coins a user needs to input
+                                                                      # e.g a user puts 108 grams for the £2 bag they are missing one £2 coin
+                                                                      # Currently does not work, gives user how many £ they are missing not the ammount of coins
+
+                if missing_weight > 0:
+                    print(f"You are missing {missing_weight} grams!. Bag should be equal to {correct_weight}")
+                    print()
+                    print(f"You are missing {missing_coins} coin")
                 
-            elif missing_weight < 0:
-                print(f"You are over by {abs(missing_weight)} grams!")
-                print()
+                elif missing_weight < 0:
+                    print(f"You are over by {abs(missing_weight)} grams! Bag should be equal to {correct_weight}")
+                    print()
+                    print(f"You are over by {abs(missing_coins)}")
 
     with open("CoinCount.txt", "a") as STORAGE_TXT:
         STORAGE_TXT.write(name_input + " - " + coin_input + " - " + weight_input + " - " + weight_validation + "\n")
