@@ -59,8 +59,9 @@ for line in PRINT_STORED.splitlines():
     name = parts[0]
     coin_type = parts[1]
     weight_of_bag = parts[2]
+    result = parts[3]
 
-    names.append((name, coin_type, weight_of_bag))
+    names.append((name, coin_type, weight_of_bag, result))
 
 names.sort()
 number = 1
@@ -72,6 +73,7 @@ print()
 print("1 - Add a new data")
 print("2 - Show table")
 print("3 - Remove data")
+print("4 - Show statistics")
 print()
 time.sleep(0.50)
 
@@ -106,12 +108,14 @@ if user_input == "1":
             print("Correct weight!")
             print()
             valid_weight = True 
+            weight_validation = "CORRECT"
 
         else:
             print("Incorrect weight!")
             print()
             valid_weight = True
             time.sleep(0.75)
+            weight_validation = "INCORRECT"
 
             missing_weight = correct_weight - weight_input_int 
 
@@ -124,22 +128,22 @@ if user_input == "1":
                 print()
 
     with open("CoinCount.txt", "a") as STORAGE_TXT:
-        STORAGE_TXT.write(name_input + " - " + coin_input + " - " + weight_input + "\n")
+        STORAGE_TXT.write(name_input + " - " + coin_input + " - " + weight_input + " - " + weight_validation + "\n")
 
 elif user_input == "2":
-    print(f"| {'No.':<4} | {'Name':<18} | {'Coin Type':<12} | {'Weight of Bag (g)':<20} |")
-    print("-" * 69)
+    print(f"| {'No.':<4} | {'Name':<18} | {'Coin Type':<12} | {'Weight of Bag (g)':<20} | {'Result':<20} |")
+    print("-" * 90)
 
-    for name, coin_type, weight_of_bag in names:
-        print(f"| {number:<4} | {name:<18} | {'£' + str(coin_type):<12} | {str(weight_of_bag) + ' grams':<20} |")
+    for name, coin_type, weight_of_bag, result in names:
+        print(f"| {number:<4} | {name:<18} | {'£' + str(coin_type):<12} | {str(weight_of_bag) + ' grams':<20} | {result:<20} |")
         number += 1
 
 elif user_input == "3":
-    print(f"| {'No.':<4} | {'Name':<18} | {'Coin Type':<12} | {'Weight of Bag (g)':<20} |")
-    print("-" * 69)
+    print(f"| {'No.':<4} | {'Name':<18} | {'Coin Type':<12} | {'Weight of Bag (g)':<20} | {'Result':<20} |")
+    print("-" * 90)
     
-    for name, coin_type, weight_of_bag in names:
-        print(f"| {number:<4} | {name:<18} | {'£' + str(coin_type):<12} | {str(weight_of_bag) + ' grams':<20} |")
+    for name, coin_type, weight_of_bag, result in names:
+        print(f"| {number:<4} | {name:<18} | {'£' + str(coin_type):<12} | {str(weight_of_bag) + ' grams':<20} | {result:<20} |")
         number += 1
 
     print()
@@ -148,7 +152,34 @@ elif user_input == "3":
     names.remove(remove_data)
 
     with open("CoinCount.txt", "w") as STORAGE_TXT:
-        for name, coin_type, weight_of_bag in names:
-            STORAGE_TXT.write(f"{name} - {coin_type} - {weight_of_bag}\n")
-            print("Data successfully removed!")
-            print()
+        for name, coin_type, weight_of_bag, result in names:
+            STORAGE_TXT.write(f"{name} - {coin_type} - {weight_of_bag} - {result}\n")
+
+    print("Data successfully removed!")
+    print()
+
+
+elif user_input == "4":
+    # This will show the number of bags each inputted user has done and % correct
+    unique_names = []
+
+    for name, coin_type, weight_of_bag, result in names:
+        if name not in unique_names:
+            unique_names.append(name)
+
+    for person_name in unique_names:
+        bags_counted = 0
+        correct_bags = 0
+        incorrect_bags = 0
+
+        for name, coin_type, weight_of_bag, result in names:
+            if person_name == name:
+                bags_counted +=1
+
+                if result == "CORRECT":
+                    correct_bags +=1
+
+                else:
+                    incorrect_bags +=1    
+
+        accuracy = (correct_bags / bags_counted) * 100
