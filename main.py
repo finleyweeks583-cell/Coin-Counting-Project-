@@ -83,7 +83,7 @@ print()
 if user_input == "1":
     time.sleep(0.25)
     print()
-    name_input = input("Please enter your name: ")
+    name_input = input("Please enter your name: ").upper().strip()
     print()
     while (not valid_coin):
         coin_input = input("Please enter your coin type: £")
@@ -163,6 +163,9 @@ elif user_input == "4":
     # This will show the number of bags each inputted user has done and % correct
     unique_names = []
 
+    print(f"| {'No.':<4} | {'Name':<18} | {'Total bags':<12} | {'Correct bags':<20} | {'Incorrect bags':<20} | {'Accuracy (%)':<20} |")
+    print("-" * 113)
+    
     for name, coin_type, weight_of_bag, result in names:
         if name not in unique_names:
             unique_names.append(name)
@@ -183,3 +186,6 @@ elif user_input == "4":
                     incorrect_bags +=1    
 
         accuracy = (correct_bags / bags_counted) * 100
+
+        print(f"| {number:<4} | {person_name:<18} | {bags_counted:<12} | {correct_bags:<20} | {incorrect_bags:<20} | {round(accuracy):<20} |")
+        number += 1
